@@ -34,11 +34,8 @@ export interface IProductsResult {
   items: IProduct[];
 }
 
-export interface IOrder {
+export interface IOrder extends Omit<IBuyer, "payment"> {
   payment: TPayment;
-  email: string;
-  phone: string;
-  address: string;
   total: number;
   items: string[];
 }
