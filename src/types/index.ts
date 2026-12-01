@@ -21,18 +21,24 @@ export interface IProduct {
 }
 
 export interface IBuyer {
-  payment: TPayment;
+  payment: TPayment | null;
   email: string;
   phone: string;
   address: string;
 }
+
+export type TBuyerErrors = Partial<Record<keyof IBuyer, string>>;
 
 export interface IProductsResult {
   total: number;
   items: IProduct[];
 }
 
-export interface IOrder extends IBuyer {
+export interface IOrder {
+  payment: TPayment;
+  email: string;
+  phone: string;
+  address: string;
   total: number;
   items: string[];
 }
